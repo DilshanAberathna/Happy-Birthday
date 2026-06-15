@@ -519,18 +519,31 @@ Happy Birthday, My Love! ✨`;
     // ──────────────────────────────────────────────────────────────────────
     const memoriesGrid = document.getElementById('memories-grid');
 
-    async function fetchListing(url) {
-        try {
-            const res = await fetch(url);
-            if (!res.ok) return [];
-            const text = await res.text();
-            const links = Array.from(text.matchAll(/href\s*=\s*"([^"\?#]+)"/g)).map(m => m[1]);
-            return links.filter(h => /\.(jpe?g|png|gif|webp|mp4|webm|ogg)$/i.test(h)).map(h => {
-                if (h.startsWith('http') || h.startsWith('/')) return h;
-                return url + (url.endsWith('/') ? '' : '/') + h;
-            });
-        } catch (e) { return []; }
-    }
+    const defaultMediaAssets = {
+        images: [
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.14 AM.jpeg',
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.18 AM.jpeg',
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.34 AM.jpeg',
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.39 AM.jpeg',
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.43 AM.jpeg',
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.44 AM.jpeg',
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.44 AM (1).jpeg',
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.50 AM.jpeg',
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.50 AM (1).jpeg',
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.51 AM.jpeg',
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.51 AM (1).jpeg',
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.52 AM.jpeg',
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.52 AM (1).jpeg',
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.53 AM.jpeg',
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.53 AM (1).jpeg',
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.53 AM (2).jpeg',
+            'assets/images/WhatsApp Image 2026-06-16 at 12.05.54 AM.jpeg'
+        ],
+        videos: [
+            'assets/videos/WhatsApp Video 2026-06-16 at 12.05.49 AM.mp4',
+            'assets/videos/WhatsApp Video 2026-06-16 at 12.05.50 AM.mp4'
+        ]
+    };
 
     function createMediaElement(type, src) {
         const wrapper = document.createElement('div');
@@ -588,6 +601,7 @@ Happy Birthday, My Love! ✨`;
         if (!memoriesGrid) return;
         memoriesGrid.innerHTML = '';
         let items = [];
+
         try {
             const res = await fetch('assets/media.json');
             if (res.ok) {
@@ -598,10 +612,8 @@ Happy Birthday, My Love! ✨`;
         } catch (e) { /* ignore */ }
 
         if (items.length === 0) {
-            const imgs = await fetchListing('assets/images/');
-            const vids = await fetchListing('assets/videos/');
-            items.push(...imgs.map(s => ({ type: 'image', src: s })));
-            items.push(...vids.map(s => ({ type: 'video', src: s })));
+            if (defaultMediaAssets.images.length) items.push(...defaultMediaAssets.images.map(s => ({ type: 'image', src: s })));
+            if (defaultMediaAssets.videos.length) items.push(...defaultMediaAssets.videos.map(s => ({ type: 'video', src: s })));
         }
 
         items.forEach(it => memoriesGrid.appendChild(createMediaElement(it.type, it.src)));
