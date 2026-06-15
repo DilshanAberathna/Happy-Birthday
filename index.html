@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#ff4d6d">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Happy Birthday, My Love! 💖</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=6">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <!-- Twinkling stars -->
+    <div class="stars-container" id="starsContainer"></div>
+
+    <!-- Floating heart particles -->
+    <div class="floating-hearts-container" id="floatingHeartsContainer"></div>
+
+    <!-- Shooting stars layer -->
+    <div class="shooting-stars-container" id="shootingStarsContainer"></div>
+
+    <!-- Audio fallback -->
+    <audio id="bgMusic" loop src="assets/music.mp3"></audio>
+
+    <!-- Fairy lights -->
+    <div class="fairy-lights" id="fairyLights">
+        <div class="light-string"></div>
+        <div class="bulb-container" id="bulbsContainer"></div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!--                  INTRO INTERACTIVE STEPS                -->
+    <!-- ======================================================= -->
+    <main class="intro-overlay" id="introOverlay">
+
+        <!-- Step 1: Dark / Lights Off -->
+        <section class="intro-step active" id="step1">
+            <div class="step-card">
+                <div class="card-emoji-float">💝</div>
+                <h1 class="romantic-title">Hey, Beautiful...</h1>
+                <p class="step-text">I made something extra special just for you. Ready to begin?</p>
+                <button class="btn btn-glow" id="btnTurnOnLights">
+                    <span class="btn-shine"></span>
+                    <span>Turn on the Lights 💡</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 2: Play Music -->
+        <section class="intro-step" id="step2">
+            <div class="step-card">
+                <div class="card-emoji-float">🎶</div>
+                <h2 class="step-title">It's a bit quiet here...</h2>
+                <p class="step-text">Let's set the mood with some sweet music.</p>
+                <button class="btn btn-glow" id="btnPlayMusic">
+                    <span class="btn-shine"></span>
+                    <span>Play Music 🎵</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 3: Decorate -->
+        <section class="intro-step" id="step3">
+            <div class="step-card">
+                <div class="card-emoji-float">🎀</div>
+                <h2 class="step-title">Now let's dress up the room!</h2>
+                <p class="step-text">Get ready for some festive vibes ✨</p>
+                <button class="btn btn-glow" id="btnDecorate">
+                    <span class="btn-shine"></span>
+                    <span>Let's Decorate! 🎈</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 4: Cake intro -->
+        <section class="intro-step" id="step4">
+            <div class="step-card">
+                <div class="card-emoji-float">🎂</div>
+                <h2 class="step-title">And the most important part...</h2>
+                <p class="step-text">A birthday isn't complete without a cake!</p>
+                <button class="btn btn-glow" id="btnShowCake">
+                    <span class="btn-shine"></span>
+                    <span>The Cake is Ready! 🎂</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Step 5: Cake Blowout — REBUILT CAKE -->
+        <section class="intro-step" id="step5">
+            <div class="cake-stage-container">
+                <h2 class="romantic-title glow-text">Make a Wish, My Princess!</h2>
+                <p class="step-text italic">Make your wish... then tap the flame 🔥</p>
+
+                <!-- Rebuilt cake with correct flex stack order (top → bottom) -->
+                <div class="cake-container">
+                    <div class="cake">
+
+                        <!-- 1. Candle (visual top) -->
+                        <div class="candle-wrapper">
+                            <div class="candle-stick"></div>
+                            <div class="flame" id="candleFlame">
+                                <div class="flame-outer"></div>
+                                <div class="flame-inner"></div>
+                                <div class="flame-core"></div>
+                            </div>
+                        </div>
+
+                        <!-- 2. White frosting strip with drips -->
+                        <div class="cake-frosting">
+                            <div class="drip drip-1"></div>
+                            <div class="drip drip-2"></div>
+                            <div class="drip drip-3"></div>
+                            <div class="drip drip-4"></div>
+                            <div class="drip drip-5"></div>
+                        </div>
+
+                        <!-- 3. Top tier -->
+                        <div class="cake-tier tier-top">
+                            <div class="tier-deco">🌸 🌸</div>
+                        </div>
+
+                        <!-- 4. Middle tier -->
+                        <div class="cake-tier tier-middle">
+                            <div class="tier-deco">💖 💕 💖</div>
+                        </div>
+
+                        <!-- 5. Bottom tier (widest) -->
+                        <div class="cake-tier tier-bottom">
+                            <div class="tier-deco">⭐ 🌈 ⭐</div>
+                            <!-- Plate -->
+                            <div class="cake-plate"></div>
+                        </div>
+
+                    </div>
+
+                    <!-- Sparkles around cake -->
+                    <div class="cake-sparkle sp1">✨</div>
+                    <div class="cake-sparkle sp2">⭐</div>
+                    <div class="cake-sparkle sp3">✨</div>
+                    <div class="cake-sparkle sp4">💫</div>
+                </div>
+
+                <div class="blow-instruction" id="blowInstruction">
+                    <span class="puff-icon">💨</span>
+                    <span>Click the flame to blow it out!</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 6: Reveal -->
+        <section class="intro-step" id="step6">
+            <div class="step-card reveal-card">
+                <div class="card-emoji-float">🎁</div>
+                <h1 class="birthday-heading rainbow-text">Happy Birthday! 🎉</h1>
+                <p class="step-text">The candles are blown, the stars are aligned, and my heart is completely yours. I have one more surprise inside...</p>
+                <button class="btn btn-primary btn-pulse" id="btnOpenGift">
+                    <span class="btn-shine"></span>
+                    <span>Open Your Gift 🎁</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Birthday Banner -->
+    <div class="banner-overlay" id="bannerOverlay">
+        <div class="birthday-banner">
+            <span class="letter">H</span><span class="letter">a</span><span class="letter">p</span><span class="letter">p</span><span class="letter">y</span>
+            <span class="space"></span>
+            <span class="letter">B</span><span class="letter">i</span><span class="letter">r</span><span class="letter">t</span><span class="letter">h</span><span class="letter">d</span><span class="letter">a</span><span class="letter">y</span>
+            <span class="space"></span>
+            <span class="letter">💖</span>
+        </div>
+    </div>
+
+    <!-- ======================================================= -->
+    <!--                    MAIN DASHBOARD                       -->
+    <!-- ======================================================= -->
+    <div class="dashboard-wrapper hidden" id="dashboard">
+
+        <!-- Floating music widget -->
+        <div class="music-widget" id="musicWidget">
+            <div class="music-note-icon">🎵</div>
+            <div class="music-details">
+                <span class="track-title">Music Box Melody</span>
+                <span class="track-artist">Made with Love ❤️</span>
+            </div>
+            <button class="music-toggle-btn" id="musicToggleBtn" aria-label="Toggle Music">
+                <svg viewBox="0 0 24 24" class="play-pause-svg">
+                    <path class="pause-path" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                    <path class="play-path hidden" d="M8 5v14l11-7z"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Header (blast target) -->
+        <header class="dashboard-header blast-target" id="dashHeader">
+            <div class="header-sparkles" id="headerSparkles"></div>
+            <h1 class="romantic-title main-heading rainbow-text">Happy Birthday, Princess 💖</h1>
+            <p class="subtitle" id="typewriterSubtitle"></p>
+            <div class="heart-row">
+                <span class="bounce-heart" style="--d:0s">❤️</span>
+                <span class="bounce-heart" style="--d:0.15s">🧡</span>
+                <span class="bounce-heart" style="--d:0.3s">💛</span>
+                <span class="bounce-heart" style="--d:0.45s">💚</span>
+                <span class="bounce-heart" style="--d:0.6s">💙</span>
+                <span class="bounce-heart" style="--d:0.75s">💜</span>
+                <span class="bounce-heart" style="--d:0.9s">💖</span>
+            </div>
+        </header>
+
+        <!-- Tabs nav (blast target) -->
+        <nav class="tabs-nav blast-target" id="dashNav">
+            <button class="tab-btn active" data-tab="letter">
+                <span class="tab-icon">💌</span>
+                <span class="tab-label">A Wish</span>
+            </button>
+            <button class="tab-btn" data-tab="memories">
+                <span class="tab-icon">📸</span>
+                <span class="tab-label">Sweet Memories</span>
+            </button>
+            <button class="tab-btn" data-tab="reasons">
+                <span class="tab-icon">💖</span>
+                <span class="tab-label">Why I Love You</span>
+            </button>
+        </nav>
+
+        <!-- Tab Panels -->
+        <main class="tabs-content">
+
+            <!-- TAB 1: LOVE LETTER -->
+            <section class="tab-panel active" id="tab-letter">
+                <div class="letter-container">
+                    <!-- Envelope (blast target) -->
+                    <div class="envelope-wrapper blast-target" id="envelopeWrapper">
+                        <div class="envelope">
+                            <div class="flap"></div>
+                            <div class="pocket"></div>
+                            <div class="letter-card" id="letterCard">
+                                <div class="letter-inner">
+                                    <h2 class="letter-salutation">To My Dearest,</h2>
+                                    <div class="letter-text-content" id="loveLetterText"></div>
+                                    <p class="letter-valediction">Forever Yours,<br><span class="signature">Your Love ❤️</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="envelope-hint" id="envelopeHint">💌 Click the envelope to open your letter</div>
+                </div>
+            </section>
+
+            <!-- TAB 2: MEMORIES -->
+            <section class="tab-panel" id="tab-memories">
+                <div class="memories-intro">
+                    <p>Every moment with you is my favorite memory 🌸 Here are just a few chapters of our beautiful story...</p>
+                </div>
+                <div id="memories-grid" class="memories-grid"></div>
+            </section>
+
+            <!-- TAB 3: WHY I LOVE YOU -->
+            <section class="tab-panel" id="tab-reasons">
+                <div class="reasons-intro">
+                    <p>I could fill a whole library, but here are just a few tiny reminders of why you are my entire universe... 💫</p>
+                </div>
+                <div class="cards-deck-container">
+                    <div class="cards-deck" id="cardsDeck">
+
+                        <div class="love-card blast-target" data-reason="5">
+                            <div class="card-bg-glow"></div>
+                            <div class="love-card-inner">
+                                <span class="card-number">Reason #5</span>
+                                <div class="card-icon">🚀</div>
+                                <h3 class="card-title">You Are My Future</h3>
+                                <p class="card-desc">Every dream I have about tomorrow starts and ends with you by my side. You make the future look incredibly bright.</p>
+                            </div>
+                        </div>
+
+                        <div class="love-card blast-target" data-reason="4">
+                            <div class="card-bg-glow"></div>
+                            <div class="love-card-inner">
+                                <span class="card-number">Reason #4</span>
+                                <div class="card-icon">🥺</div>
+                                <h3 class="card-title">Your Gentle Heart</h3>
+                                <p class="card-desc">The kindness, empathy, and warmth you show to everyone around you inspires me to be a better person every single day.</p>
+                            </div>
+                        </div>
+
+                        <div class="love-card blast-target" data-reason="3">
+                            <div class="card-bg-glow"></div>
+                            <div class="love-card-inner">
+                                <span class="card-number">Reason #3</span>
+                                <div class="card-icon">☀️</div>
+                                <h3 class="card-title">Your Radiant Smile</h3>
+                                <p class="card-desc">Even on my darkest days, just seeing your smile instantly washes away all my worries. It's my favorite view in the world.</p>
+                            </div>
+                        </div>
+
+                        <div class="love-card blast-target" data-reason="2">
+                            <div class="card-bg-glow"></div>
+                            <div class="love-card-inner">
+                                <span class="card-number">Reason #2</span>
+                                <div class="card-icon">🤗</div>
+                                <h3 class="card-title">Your Safe Hugs</h3>
+                                <p class="card-desc">When you hold me, the whole world disappears. It is the safest, warmest place on earth. I never want to let go.</p>
+                            </div>
+                        </div>
+
+                        <div class="love-card blast-target" data-reason="1">
+                            <div class="card-bg-glow"></div>
+                            <div class="love-card-inner">
+                                <span class="card-number">Reason #1</span>
+                                <div class="card-icon">💫</div>
+                                <h3 class="card-title">You Are Simply You</h3>
+                                <p class="card-desc">The way you talk, laugh, your cute little habits — I love every single detail, imperfection, and beauty of who you are.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="deck-controls">
+                    <button class="deck-btn deck-btn-swipe" id="btnNextReason">Next Reason 💖</button>
+                    <button class="deck-btn deck-btn-reset hidden" id="btnResetDeck">Show Again 🔁</button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="lightbox-modal hidden" id="lightboxModal">
+        <button class="lightbox-close" id="lightboxClose" aria-label="Close">&times;</button>
+        <div class="lightbox-content">
+                <div id="lightboxMedia" class="lightbox-media"></div>
+                <div class="lightbox-caption">
+                    <h3 class="lightbox-title" id="lightboxTitle"></h3>
+                    <p class="lightbox-desc" id="lightboxDesc"></p>
+                </div>
+            </div>
+    </div>
+
+    <script src="script.js?v=6"></script>
+</body>
+</html>
